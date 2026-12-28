@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinesh — Aesthetic Frontend Developer</title>
+  <meta name="description" content="Portfolio of Dinesh — aesthetic frontend developer building clean code and digital solutions.">
+  <meta name="theme-color" content="#050302">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dinesh — Aesthetic Frontend Developer">
+  <meta property="og:description" content="Portfolio of Dinesh — software, web and creative technology.">
+  <meta property="og:image" content="assets/Hero image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dinesh — Aesthetic Frontend Developer">
+  <meta name="twitter:description" content="Portfolio of Dinesh — software, web and creative technology.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dinesh","jobTitle":"Aesthetic Frontend Developer","description":"Frontend developer building clean code and digital solutions."}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23120806'/%3E%3Ccircle cx='8' cy='8' r='3.4' fill='%23ff5a1f'/%3E%3C/svg%3E">
+
+  <!-- Flag JS availability before first paint (no-JS users get the composed, static hero). -->
+  <script>document.documentElement.classList.replace('no-js', 'js')</script>
+
+  <link rel="preload" as="image" href="assets/Hero image.png" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,500..700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=19">
+</head>
+<body>
+
+  <!--
+    Layer architecture (see styles.css z-index tokens):
+    01 black base (body) · 02 red atmosphere · 03 ambient light/vignette
+    04 portrait (+ 05 eye highlight inside) · 06 header · 07 typography
+    08 notification · 09 interactive cursor light
+  -->
+  <main>
+  <section class="hero" id="top">
+
+    <!-- L02/03 · Atmosphere (parallax wrapper > animated layers) -->
+    <div class="atmo-parallax" aria-hidden="true">
+      <div class="layer-atmosphere fx fx-atmo">
+        <div class="atmo-wash"></div>
+        <div class="atmo-core"></div>
+        <div class="atmo-floor"></div>
+        <div class="atmo-vignette"></div>
+      </div>
+    </div>
+
+    <!-- L04/05 · Portrait -->
+    <div class="portrait-parallax">
+      <div class="portrait-frame">
+        <div class="portrait-stage fx fx-portrait">
+          <img class="portrait-img" src="assets/Hero image.png" width="1408" height="1117"
+               alt="Portrait of Dinesh, frontend developer, lit by warm red cinematic light" decoding="async">
+          <div class="portrait-veil fx-veil" aria-hidden="true"></div>
+          <div class="portrait-sweep fx-sweep" aria-hidden="true"></div>
+          <div class="eye-flash eye-flash--right fx-flash" aria-hidden="true"></div>
+          <div class="eye-flash fx-flash" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Film grain (static, near-invisible) -->
+    <div class="layer-grain" aria-hidden="true"></div>
+
+    <!-- Legibility scrim behind the notification zone -->
+    <div class="scrim-bottom" aria-hidden="true"></div>
+
+    <!-- L07 · Hero typography -->
+    <div class="hero-copy">
+      <h1 class="headline fx fx-headline" data-slot="headline">Dinesh</h1>
+      <div class="role-block">
+        <p class="role">
+          <span class="role-line fx fx-role-1" data-slot="role-1">Aesthetic</span>
+          <span class="role-line fx fx-role-2" data-slot="role-2">Frontend Developer</span>
+        </p>
+        <ul class="hero-meta fx fx-meta" data-slot="meta">
+          <li>Web</li>
+          <li>App</li>
+          <li>Code</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- L08 · Notification -->
+    <aside class="notification fx fx-notif" aria-label="Notification">
+      <button class="notif-close" type="button" aria-label="Dismiss notification">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/>
+        </svg>
+      </button>
+      <div class="notif-card">
+        <span class="notif-avatar" aria-hidden="true">
+          <span class="notif-badge">
+            <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.4 1 1 4l2.4 3M8.6 1 11 4 8.6 7"/>
+            </svg>
+          </span>
+        </span>
+        <div class="notif-body">
+          <div class="notif-top">
+            <span class="notif-name" data-slot="notif-name">Dinesh</span>
+            <span class="notif-time" data-slot="notif-time">now</span>
+          </div>
+          <p class="notif-msg">
+            <strong data-slot="notif-lead">Aesthetic</strong>
+            <span data-slot="notif-message">frontend developer — building clean code and digital solutions.</span>
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- L06 · Header (single header; pill is the animated element) -->
+    <header class="site-header">
+      <div class="header-pill fx fx-header">
+        <a class="brand" href="#top" aria-label="Dinesh — home">
+          <svg class="brand-mark" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4.5 4.5 12l7.5 7.5"/>
+            <path d="M32 4.5 39.5 12 32 19.5"/>
+            <path d="M25.5 3.5 18.5 20.5"/>
+          </svg>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a class="nav-link is-active" href="#work" aria-current="page" data-slot="nav-0"><span class="nav-dot" aria-hidden="true"></span>Work</a></li>
+            <li><a class="nav-link" href="#section-03" data-slot="nav-1">About</a></li>
+            <li><a class="nav-link" href="#projects" data-slot="nav-2">Projects</a></li>
+            <li><a class="nav-link" href="#method" data-slot="nav-3">Skills</a></li>
+            <li><a class="nav-link" href="#contact" data-slot="nav-4">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <span class="availability-status" title="Available for work"><span aria-hidden="true"></span>Available</span>
+          <a class="cta" href="#contact">
+            <span data-slot="cta">Let&rsquo;s Talk</span>
+            <svg class="cta-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.2 10.8 10.8 3.2M5 3.2h5.8V9"/>
+            </svg>
+          </a>
+          <button class="theme-btn" type="button" aria-label="Switch theme">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.3"/>
+              <path d="M10 1.6v2.1M10 16.3v2.1M1.6 10h2.1M16.3 10h2.1M4.1 4.1l1.5 1.5M14.4 14.4l1.5 1.5M15.9 4.1l-1.5 1.5M5.6 14.4l-1.5 1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- L09 · Interactive cursor light -->
+    <div class="cursor-light" aria-hidden="true"></div>
+
+  </section>
+
+  <!-- ==========================================================
+       SECTION 02 · Where code meets creative thinking
+       Scroll-scrubbed, pinned editorial composition.
+       Final resting state replicates "Section 2 Image.jpg";
+       coordinates use --u (1% of the reference width).
+       ========================================================== -->
+  <section class="s2-pin" id="work" aria-label="Where code meets creative thinking">
+    <div class="s2-stage">
+
+      <div class="s2-comp">
+        <p class="s2-brand s2-meta">
+          <span class="s2-brand-my">&copy; 2026</span><span class="s2-brand-creative">Dinesh</span><span class="s2-brand-signature">&bull; Crafted with purpose</span>
+        </p>
+
+        <div class="s2-side s2-side--left s2-meta">
+          <p><span>Design by</span> <strong data-slot="s2-side-l1">&copy; 2026 Dinesh &bull; Crafted with purpose</strong></p>
+          <p><span>Code into</span> <strong><em data-slot="s2-side-l2">Solutions.</em></strong></p>
+        </div>
+
+        <div class="s2-side s2-side--right s2-meta">
+          <p><span>Built with</span> <strong data-slot="s2-side-r1">Passion.</strong></p>
+          <p><span>Driven by</span> <strong data-slot="s2-side-r2">Creativity.</strong></p>
+        </div>
+
+        <h2 class="s2-title">
+          <span class="s2-mask s2-mask-1"><span class="s2-line s2-line-1"><span class="s2-where">Where</span></span></span>
+          <span class="s2-mask s2-mask-2"><span class="s2-line s2-line-2"><span class="s2-code">Code</span><span class="s2-meets">Meets</span></span></span>
+          <span class="s2-mask s2-mask-3"><span class="s2-line s2-line-3"><span class="s2-creative">Creative</span><span class="s2-thinking">Thinking</span></span></span>
+        </h2>
+
+        <ul class="s2-labels" aria-label="Focus areas">
+          <li class="s2-label-pos s2-pos-ai"><span class="s2-label s2-label--ai">AI.</span></li>
+          <li class="s2-label-pos s2-pos-sys"><span class="s2-label s2-label--sys">SYSTEMS.</span></li>
+          <li class="s2-label-pos s2-pos-web"><span class="s2-label s2-label--web">WEB.</span></li>
+          <li class="s2-label-pos s2-pos-api"><span class="s2-label s2-label--api">APIs.</span></li>
+          <li class="s2-label-pos s2-pos-auto"><span class="s2-label s2-label--auto">AUTOMATION.</span></li>
+        </ul>
+      </div>
+
+      <div class="s2-rail s2-rail--left s2-meta" aria-hidden="true">
+        <span class="s2-rail-dot"></span>
+        <ul class="s2-rail-list">
+          <li>Idea</li><li>Design</li><li>Develop</li><li>Deploy</li><li>Impact</li>
+        </ul>
+        <span class="s2-rail-line s2-rail-line--a"></span>
+        <span class="s2-rail-line s2-rail-line--b"></span>
+      </div>
+
+      <div class="s2-rail s2-rail--right s2-meta" aria-hidden="true">
+        <span class="s2-rail-dot"></span>
+        <ul class="s2-rail-list">
+          <li>Idea</li><li>Design</li><li>Develop</li><li>Deploy</li><li>Impact</li>
+        </ul>
+        <span class="s2-rail-line s2-rail-line--a"></span>
+        <span class="s2-rail-line s2-rail-line--b"></span>
+      </div>
+
+      <!-- ------------------------------------------------------
+           SECTION 02 → 03 · puzzle transition layers
+           Hidden until the scrub enters the transition phase;
+           script.js drives every state from scroll progress.
+           Tile fragments are cloned from .s2-comp at runtime.
+           ------------------------------------------------------ -->
+      <div class="s3-atmo" aria-hidden="true">
+        <p class="s3-credit s3-credit--l">&copy; 2026 Dinesh &bull; Crafted with purpose</p>
+        <p class="s3-credit s3-credit--r">&copy; 2026 Dinesh &bull; Crafted with purpose</p>
+      </div>
+
+      <!-- ------------------------------------------------------
+           SECTION 03 · replicates "section 3 refrence.jpg".
+           Emerges behind the departing puzzle pieces; locked and
+           interactive once the scrub completes.
+           ------------------------------------------------------ -->
+      <div class="p3" id="section-03">
+        <div class="p3-dim" aria-hidden="true">
+          <span>Functional &amp; Beautiful</span>
+          <span>Designs for Startups</span>
+          <span class="p3-dim-3">Ready to Scale</span>
+        </div>
+
+        <p class="p3-corner p3-corner--l">Transforming <b>Visions</b> to Reality</p>
+        <p class="p3-corner p3-corner--r">&copy; 2026 Dinesh &bull; Crafted with purpose</p>
+
+        <!-- About Me composition: oversized title, three doors, footer meta -->
+        <div class="ab-comp">
+          <span class="ab-title-mask">
+            <h2 class="ab-title"><span class="ab-title-main">About</span><span class="ab-title-script">Me</span></h2>
+          </span>
+
+          <div class="ab-boxes">
+            <div class="ab-box-pos">
+              <button class="ab-box ab-box--who" type="button" data-ab="who" aria-expanded="false">
+                <span class="ab-box-in">
+                  <span class="ab-num">01</span>
+                  <span class="ab-kicker">( Identity )</span>
+                  <img class="ab-img" src="assets/Hero image.png" alt="" loading="lazy" decoding="async">
+                  <span class="ab-box-title" data-slot="ab-who-title">Who<br>I Am</span>
+                  <span class="ab-line"></span>
+                  <span class="ab-sub" data-slot="ab-who-sub">Dinesh &mdash; aesthetic frontend developer.</span>
+                  <span class="ab-arrow"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="ab-box-pos">
+              <button class="ab-box ab-box--what" type="button" data-ab="what" aria-expanded="false">
+                <span class="ab-box-in">
+                  <span class="ab-num">02</span>
+                  <span class="ab-kicker">( Craft )</span>
+                  <img class="ab-img ab-img--air" src="assets/aircraft.jpg" alt="" loading="lazy" decoding="async">
+                  <span class="ab-box-title" data-slot="ab-what-title">What<br>I Do</span>
+                  <span class="ab-line"></span>
+                  <span class="ab-sub" data-slot="ab-what-sub">Web &middot; App &middot; Code</span>
+                  <span class="ab-arrow"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="ab-box-pos">
+              <button class="ab-box ab-box--think" type="button" data-ab="think" aria-expanded="false">
+                <span class="ab-box-in">
+                  <span class="ab-num">03</span>
+                  <span class="ab-kicker">( Approach )</span>
+                  <img class="ab-img ab-img--think" src="assets/Hero image.png" alt="Portrait of Dinesh" loading="lazy" decoding="async">
+                  <span class="ab-box-title" data-slot="ab-think-title">How<br>I Think</span>
+                  <span class="ab-line"></span>
+                  <span class="ab-sub" data-slot="ab-think-sub">Idea &middot; Design &middot; Develop &middot; Deploy &middot; Impact</span>
+                  <span class="ab-arrow"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ab-foot">
+            <span>( 03 &middot; About )</span>
+            <span>Web &middot; App &middot; Code</span>
+          </div>
+        </div>
+
+        <!-- expanded state: the clicked box opens into this layer -->
+        <div class="ab-detail" role="region" aria-label="About details">
+          <button class="ab-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+          </button>
+
+          <div class="ab-view" data-ab="who">
+            <div class="ab-view-copy">
+              <p class="ab-eyebrow" data-slot="ab-who-eyebrow">01 &mdash; Who I Am</p>
+              <h3 class="ab-head" data-slot="ab-who-head">Dinesh</h3>
+              <div class="ab-text ab-text--paragraphs" data-slot="ab-who-text">
+                <p>I'm a Frontend Developer passionate about transforming ideas into engaging, intuitive, and visually appealing digital experiences. I enjoy building modern, responsive websites that combine thoughtful design with smooth functionality.</p>
+                <p>With a strong interest in web development, I work with HTML, CSS, JavaScript, Bootstrap, and React to create clean, structured, and user-friendly interfaces. I believe great websites are not just about how they look, but also about how they feel and perform.</p>
+                <p>I love exploring new technologies, solving problems, and continuously improving my skills to stay up to date with the evolving world of web development.</p>
+                <p>I'm always eager to take on new challenges, learn through real-world projects, and turn creative concepts into meaningful digital solutions.</p>
+              </div>
+              <ul class="ab-tags"><li>Web</li><li>App</li><li>Code</li></ul>
+            </div>
+            <div class="ab-view-media"><img src="assets/Hero image.png" alt="Portrait of Dinesh" loading="lazy" decoding="async"></div>
+          </div>
+
+          <!-- "What I Do" has no About card: it navigates to Section 4 — My Works -->
+
+          <div class="ab-view" data-ab="think">
+            <div class="ab-view-copy">
+              <p class="ab-eyebrow" data-slot="ab-think-eyebrow">03 &mdash; How I Think</p>
+              <h3 class="ab-head ab-head--quote">&ldquo;The grid system is an aid, not a guarantee.&rdquo;</h3>
+              <p class="ab-attr">&mdash; Josef M&uuml;ller-Brockmann</p>
+              <p class="ab-text" data-slot="ab-think-text">Idea &middot; Design &middot; Develop &middot; Deploy &middot; Impact.</p>
+            </div>
+            <div class="ab-view-media ab-view-media--think"><img src="assets/Hero image.png" alt="Portrait of Dinesh" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s3-window" aria-hidden="true">
+        <div class="s3-ghost"></div>
+        <div class="s3-frags"></div>
+        <div class="s3-cluster"></div>
+        <div class="s3-window-frame"></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       BIG ROBOT · the original large Nexbot experience, restored.
+       Large robot, black environment, the scene's own lighting and
+       movement left as supplied. Scroll is the camera for the glass
+       idea panels that travel past it. Copy: content.js -> bigRobot.
+       ========================================================== -->
+  <section class="rb" id="think" aria-label="How I think about technology">
+    <div class="rb-pin">
+      <div class="rb-stage-wrap">
+        <div class="rb-env" aria-hidden="true">
+          <span class="rb-glow"></span>
+          <span class="rb-grid"></span>
+          <span class="rb-vignette"></span>
+        </div>
+
+        <p class="rb-tag rb-tag--l" data-slot="rb-label-l">Computer Science Student</p>
+        <p class="rb-tag rb-tag--r" data-slot="rb-label-r">Software &middot; Creative Technology</p>
+
+        <div class="rb-space">
+          <div class="rb-stage">
+            <canvas class="rb-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="rb-panels"><!-- panels injected from content.js --></div>
+        </div>
+
+        <div class="rb-center">
+          <p class="rb-eyebrow" data-slot="rb-eyebrow">( 05 &middot; The Mind )</p>
+          <h2 class="rb-title">
+            <span data-slot="rb-title-1">I build software that</span>
+            <span data-slot="rb-title-2">looks as good as it works.</span>
+          </h2>
+          <p class="rb-sub" data-slot="rb-sub"></p>
+          <p class="rb-hint">
+            <span data-slot="rb-hint">Scroll to move through the ideas.</span>
+            <span class="rb-hint-arrow" aria-hidden="true">&darr;</span>
+          </p>
+        </div>
+
+        <span class="rb-depth" aria-hidden="true"></span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==========================================================
+       EDITORIAL / SKILLS · scroll-choreographed
+       The statement travels in from the LEFT, the skills from the
+       RIGHT one item at a time, all scrubbed to scroll. Copy lives
+       in content.js -> editorial; the timeline in script.js mod 10.
+       ========================================================== -->
+  <section class="ed" id="method" aria-label="Code is my medium">
+    <div class="ed-pin">
+      <div class="ed-stage">
+        <div class="ed-env" aria-hidden="true"><span class="ed-glow"></span></div>
+
+        <div class="ed-grid">
+          <div class="ed-left">
+            <p class="ed-eyebrow" data-slot="ed-eyebrow">( 06 &middot; The Method )</p>
+            <h2 class="ed-statement">
+              <span class="ed-mask"><span class="ed-line" data-slot="ed-line-1">Code is my medium.</span></span>
+              <span class="ed-mask"><span class="ed-line" data-slot="ed-line-2">Curiosity is my engine.</span></span>
+            </h2>
+            <p class="ed-note" data-slot="ed-note"></p>
+          </div>
+
+          <div class="ed-right">
+            <p class="ed-skills-title" data-slot="ed-skills-title">I Work With</p>
+            <div class="ed-reel"><div class="ed-reel-in" data-slot="ed-reel"><!-- built from content.js --></div></div>
+          </div>
+        </div>
+
+        <span class="ed-progress" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- the calm ending, once the choreography has finished -->
+    <div class="ed-tail">
+      <div class="ed-tail-in">
+        <div class="ed-mindset">
+          <p class="ed-mindset-title" data-slot="ed-mindset-title">Learn &rarr; Build &rarr; Break &rarr; Improve</p>
+          <ul class="ed-mindset-lines" data-slot="ed-mindset-lines"></ul>
+        </div>
+
+        <div class="ed-exploring">
+          <p class="ed-block-title" data-slot="ed-exploring-title">Currently Exploring</p>
+          <ul class="ed-explore-list" data-slot="ed-exploring-items"></ul>
+        </div>
+
+        <div class="ed-end">
+          <h3 class="ed-end-title" data-slot="ed-end-lines"></h3>
+          <p class="ed-end-note" data-slot="ed-end-note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       SMALL ROBOT · its own minimal chapter. The little robot
+       looks front → left → front → right → front, automatically:
+       no mouse, no scroll. Copy: content.js -> smallRobot.
+       ========================================================== -->
+  <section class="sr" id="curious" aria-label="Still curious">
+    <div class="sr-env" aria-hidden="true">
+      <span class="sr-glow"></span>
+      <span class="sr-vignette"></span>
+    </div>
+
+    <div class="sr-inner">
+      <div class="sr-copy">
+        <p class="sr-eyebrow" data-slot="sr-eyebrow">( 06 &middot; Still Curious )</p>
+        <h2 class="sr-title">
+          <span data-slot="sr-title-1">Always looking</span>
+          <span data-slot="sr-title-2">for the next thing.</span>
+        </h2>
+        <p class="sr-sub" data-slot="sr-sub"></p>
+        <p class="sr-note"><span data-slot="sr-note"></span></p>
+      </div>
+
+      <div class="sr-stage">
+        <canvas class="sr-canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additive interactive showcase (keeps every original chapter intact) -->
+  <section class="ex-marquee" aria-label="Skills marquee">
+    <div class="ex-marquee-track">
+      <span>AI <i>+</i></span><span>JavaScript <i>+</i></span><span>Python <i>+</i></span>
+      <span>React <i>+</i></span><span>Systems <i>+</i></span><span>Automation <i>+</i></span>
+      <span>AI <i>+</i></span><span>JavaScript <i>+</i></span><span>Python <i>+</i></span>
+      <span>React <i>+</i></span><span>Systems <i>+</i></span><span>Automation <i>+</i></span>
+    </div>
+  </section>
+
+  <section class="ex-timeline" id="timeline" aria-label="Journey timeline">
+    <div class="ex-timeline-head">
+      <p>( Journey )</p>
+      <h2>Learn <span>→</span> Build <span>→</span> Improve</h2>
+    </div>
+    <div class="ex-timeline-track">
+      <article><b>01</b><time>Learning</time><h3>Computer Science</h3><p>Building strong foundations in algorithms, systems and software engineering.</p></article>
+      <article><b>02</b><time>Building</time><h3>Web &amp; Apps</h3><p>Creating responsive experiences with JavaScript, React and modern interfaces.</p></article>
+      <article><b>03</b><time>Exploring</time><h3>AI &amp; Automation</h3><p>Experimenting with intelligent systems and useful digital workflows.</p></article>
+      <article><b>04</b><time>Next</time><h3>Impact</h3><p>Turning ideas into dependable products that are both useful and beautifully designed.</p></article>
+    </div>
+  </section>
+
+  <section class="ex-projects" id="projects" aria-label="Interactive project journey">
+    <div class="ex-projects-head">
+      <p>( Selected work )</p>
+      <h2>Drag / Swipe</h2>
+    </div>
+    <div class="ex-project-rail" tabindex="0" aria-label="Project carousel">
+      <article class="ex-project-card ex-project-card--feature" data-preview="assets/work-trackify-crm.png">
+        <img src="assets/work-trackify-crm.png" alt="Trackify CRM dashboard with lead and revenue metrics" loading="lazy" decoding="async">
+        <div class="ex-project-card-copy">
+          <span>CRM · Full Stack</span>
+          <h3>Trackify CRM</h3>
+          <p class="ex-project-summary">A full-stack CRM to organize customer records, track leads, and manage sales workflows in one place.</p>
+          <p class="ex-project-stack">React · Express.js · Node.js · MongoDB · SQLite</p>
+          <div class="ex-project-actions">
+            <button class="ex-project-case-study" type="button" data-case-study="trackify">Case Study <span aria-hidden="true">↗</span></button>
+            <a class="ex-project-link" href="https://trackify-beryl-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="ex-project-card ex-project-card--feature" data-preview="assets/work-velora-ai-assistant.png">
+        <img src="assets/work-velora-ai-assistant.png" alt="Velora AI Assistant command center dashboard" loading="lazy" decoding="async">
+        <div class="ex-project-card-copy">
+          <span>AI · Assistant</span>
+          <h3>Velora AI Assistant</h3>
+          <p class="ex-project-summary">An AI assistant combining a React interface, Python services, and Gemini API for conversational support.</p>
+          <p class="ex-project-stack">React.js · Python · Gemini API</p>
+          <div class="ex-project-actions">
+            <button class="ex-project-case-study" type="button" data-case-study="velora">Case Study <span aria-hidden="true">↗</span></button>
+            <a class="ex-project-link" href="https://velorachatbot.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="ex-project-card ex-project-card--feature" data-preview="assets/work-hotel-bill-generator.png">
+        <img src="assets/work-hotel-bill-generator.png" alt="Hotel Bill Generator booking form and booking confirmation" loading="lazy" decoding="async">
+        <div class="ex-project-card-copy">
+          <span>Web App · Hospitality</span>
+          <h3>Hotel Bill Generator</h3>
+          <p class="ex-project-summary">A browser-based tool for creating clear, itemized hotel bills with a simple input-to-invoice workflow.</p>
+          <p class="ex-project-stack">HTML5 · CSS3 · JavaScript</p>
+          <div class="ex-project-actions">
+            <button class="ex-project-case-study" type="button" data-case-study="hotel-bill-generator">Case Study <span aria-hidden="true">↗</span></button>
+            <a class="ex-project-link" href="https://hotelbill-pi.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <dialog class="ex-case-study" aria-labelledby="ex-case-study-title">
+    <div class="ex-case-study-panel">
+      <button class="ex-case-study-close" type="button" aria-label="Close case study">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+      </button>
+      <header class="ex-case-study-header">
+        <p class="ex-case-study-category"></p>
+        <h2 id="ex-case-study-title"></h2>
+        <p class="ex-case-study-overview"></p>
+      </header>
+      <figure class="ex-case-study-media"><img alt="" decoding="async"></figure>
+      <div class="ex-case-study-body">
+        <div class="ex-case-study-columns">
+          <section>
+            <h3>Challenge</h3>
+            <p class="ex-case-study-challenge"></p>
+          </section>
+          <section>
+            <h3>Approach</h3>
+            <p class="ex-case-study-approach"></p>
+          </section>
+        </div>
+        <section class="ex-case-study-highlights">
+          <h3>Highlights</h3>
+          <ul></ul>
+        </section>
+        <div class="ex-case-study-footer">
+          <p><span>Built with</span> <b></b></p>
+          <a target="_blank" rel="noopener noreferrer">Open Live Project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="ex-compare" aria-label="Creative and development comparison">
+    <div class="ex-compare-copy">
+      <p>( Before / After )</p>
+      <h2>Idea <span>→</span> Product</h2>
+    </div>
+    <div class="ex-compare-view">
+      <img class="ex-compare-base" src="assets/portrait.jpg" alt="Design direction" loading="lazy">
+      <div class="ex-compare-after"><img src="assets/Hero image.png" alt="Finished product direction" loading="lazy"></div>
+      <input class="ex-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+      <span class="ex-compare-line" aria-hidden="true"><b>↔</b></span>
+      <span class="ex-compare-label ex-compare-label--left">Before</span>
+      <span class="ex-compare-label ex-compare-label--right">After</span>
+    </div>
+  </section>
+
+  <section class="ex-github" aria-label="Live GitHub activity">
+    <div>
+      <p>( Live code activity )</p>
+      <h2>GitHub Pulse</h2>
+    </div>
+    <div class="ex-github-stats">
+      <article><strong data-github-repos>—</strong><span>Repositories</span></article>
+      <article><strong data-github-followers>—</strong><span>Followers</span></article>
+      <article><strong data-github-gists>—</strong><span>Public gists</span></article>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ==========================================================
+       SECTION 04 · MY SELECTED WORKS — hidden immersive chapter.
+       NOT part of the scroll flow: the page ends at About Me, and
+       only the "What I Do" door (or nav "Projects") opens this
+       fixed overlay via the black flash. Its internal scroller
+       drives a 3D dolly through full-screen project stages built
+       from content.js → works.projects.
+       ========================================================== -->
+  <div class="wk" id="works" aria-hidden="true">
+    <div class="wk-void" aria-hidden="true">
+      <div class="wk-dim">
+        <span>Functional &amp; Beautiful</span>
+        <span>Designs for Startups</span>
+        <span class="wk-dim-3">Ready to Scale</span>
+      </div>
+      <p class="wk-corner wk-corner--l">Transforming <b>Visions</b> to Reality</p>
+      <p class="wk-corner wk-corner--r">&copy; 2026 Dinesh &bull; Crafted with purpose</p>
+    </div>
+
+    <div class="wk-scroll">
+      <div class="wk-track">
+        <div class="wk-stage">
+
+          <div class="wk-head" data-enter style="--d:.08s">
+            <span class="wk-brand">
+              <svg class="wk-brand-mark" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4.5 4.5 12l7.5 7.5"/><path d="M32 4.5 39.5 12 32 19.5"/><path d="M25.5 3.5 18.5 20.5"/>
+              </svg>
+              <b>&copy; 2026 Dinesh &bull; Crafted with purpose</b>
+            </span>
+            <button class="wk-back" type="button" aria-label="Back to About">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- the 3D world: screens are injected here from content.js -->
+          <div class="wk-space"></div>
+
+          <p class="wk-counter" data-enter style="--d:.2s"><b data-wk-idx>01</b> / <span data-wk-total>05</span></p>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Project preview and live-link shell for the immersive Works chapter. -->
+    <div class="wk-detail" role="region" aria-label="Project detail">
+      <button class="wk-detail-close" type="button" aria-label="Back to works">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+      </button>
+      <figure class="wk-detail-media"><img alt="" decoding="async"></figure>
+      <p class="wk-detail-title"></p>
+      <a class="wk-detail-link" target="_blank" rel="noopener noreferrer" hidden>Open Live Project <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       FOOTER · the last chapter. The statement is revealed by
+       movement as the page ends, matching the site's language.
+       Copy lives in content.js -> footer.
+       ========================================================== -->
+  <footer class="ft" id="contact">
+    <div class="ft-env" aria-hidden="true"><span class="ft-glow"></span></div>
+
+    <div class="ft-in">
+      <p class="ft-eyebrow" data-slot="ft-eyebrow">( 07 &middot; Contact )</p>
+
+      <h2 class="ft-headline">
+        <span class="ft-mask"><span class="ft-line" data-slot="ft-head-1">Let&rsquo;s build</span></span>
+        <span class="ft-mask"><span class="ft-line" data-slot="ft-head-2">something good.</span></span>
+      </h2>
+
+      <p class="ft-line-note" data-slot="ft-line"></p>
+
+      <a class="ft-mail" data-slot-href="ft-mail" href="#">
+        <span class="ft-mail-label" data-slot="ft-mail-label">Say hello</span>
+        <span class="ft-mail-address" data-slot="ft-mail-address"></span>
+        <svg class="ft-mail-arrow" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 6h15M11 1l5 5-5 5"/>
+        </svg>
+      </a>
+
+      <form class="ft-contact-form" action="https://formsubmit.co/ajax/dineshpattanayak0704@gmail.com" method="POST" aria-label="Contact Dinesh" novalidate>
+        <input type="hidden" name="_subject" value="New portfolio message">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" minlength="2" maxlength="80" aria-describedby="contact-name-error" required>
+          <small class="ft-field-error" id="contact-name-error" aria-live="polite"></small>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" maxlength="254" aria-describedby="contact-email-error" required>
+          <small class="ft-field-error" id="contact-email-error" aria-live="polite"></small>
+        </label>
+        <label class="ft-contact-message">
+          <span>Message</span>
+          <textarea name="message" rows="4" minlength="10" maxlength="2000" aria-describedby="contact-message-error contact-message-count" required></textarea>
+          <span class="ft-field-meta"><small class="ft-field-error" id="contact-message-error" aria-live="polite"></small><small id="contact-message-count">0 / 2000</small></span>
+        </label>
+        <button type="submit">Send message <span aria-hidden="true">↗</span></button>
+        <p class="ft-form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <nav class="ft-cols" data-slot="ft-cols" aria-label="Footer"></nav>
+
+      <div class="ft-base">
+        <span class="ft-brand">
+          <svg class="ft-mark" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4.5 4.5 12l7.5 7.5"/><path d="M32 4.5 39.5 12 32 19.5"/><path d="M25.5 3.5 18.5 20.5"/>
+          </svg>
+          <b data-slot="ft-legal">&copy; 2026 Dinesh &bull; Crafted with purpose</b>
+          <i data-slot="ft-note"></i>
+        </span>
+
+        <button class="ft-top" type="button">
+          <span data-slot="ft-top">Back to top</span>
+          <svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 13V2M1.5 6.5 6 2l4.5 4.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ex-project-preview" aria-hidden="true"><img alt="" decoding="async"></div>
+  <div class="ex-spotlight" aria-hidden="true"></div>
+  <div class="ex-cursor-dot" aria-hidden="true"></div>
+  <div class="ex-cursor-ring" aria-hidden="true"></div>
+
+  <button class="ex-floating-talk" type="button" aria-label="Open chat form">Let&rsquo;s talk <span>↗</span></button>
+  <aside class="ex-chat" aria-label="Quick chat" aria-hidden="true">
+    <header>
+      <div><span class="ex-chat-dot"></span><b>Chat with Dinesh</b></div>
+      <button type="button" class="ex-chat-close" aria-label="Close chat">×</button>
+    </header>
+    <div class="ex-chat-messages">
+      <p class="ex-chat-bot">Hi! What would you like to discuss?</p>
+    </div>
+    <div class="ex-chat-options">
+      <button type="button" data-chat-reply="I have a project in mind">I have a project</button>
+      <button type="button" data-chat-reply="I would like to collaborate">Let&rsquo;s collaborate</button>
+      <button type="button" data-chat-reply="I have a job opportunity">Job opportunity</button>
+    </div>
+  </aside>
+
+  <div class="ex-loader">
+    <div class="preloader-stage" aria-hidden="true">
+      <div class="preloader-impact"></div>
+      <div class="ball"></div>
+      <div class="preloader-bed">
+        <h1 class="preloader-name">
+          <span class="char">D</span>
+          <span class="char">I</span>
+          <span class="char">N</span>
+          <span class="char">E</span>
+          <span class="char">S</span>
+          <span class="char">H</span>
+          <span class="preloader-caret" aria-hidden="true"></span>
+        </h1>
+        <div class="preloader-loading">
+          <div class="preloader-loading-text">Loading</div>
+          <div class="preloader-progress">
+            <div class="preloader-progress-bar"></div>
+          </div>
+          <div class="preloader-progress-pct">0%</div>
+        </div>
+      </div>
+    </div>
+    <button class="preloader-sound-toggle" type="button" aria-label="Enable preloader sound effects" aria-pressed="false">Sound off</button>
+  </div>
+
+  <!-- cinematic black flash between chapters -->
+  <div class="flash" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <button class="a11y-toggle" type="button" aria-label="Open accessibility options" aria-expanded="false">A</button>
+  <aside class="a11y-panel" aria-label="Accessibility options" hidden>
+    <button type="button" data-text-size="small">A−</button>
+    <button type="button" data-text-size="normal">A</button>
+    <button type="button" data-text-size="large">A+</button>
+    <button type="button" data-motion-toggle>Reduce motion</button>
+  </aside>
+
+  <script src="content.js?v=19"></script>
+  <script src="script.js?v=19"></script>
+</body>
+</html>
